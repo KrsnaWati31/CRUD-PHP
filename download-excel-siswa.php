@@ -20,7 +20,10 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 // Mengambil data siswa
-$query = mysqli_query($db, "SELECT * FROM siswa ORDER BY id_siswa DESC");
+$query = mysqli_query(
+    $db,
+    "SELECT * FROM siswa ORDER BY id_siswa DESC"
+);
 
 if (!$query) {
     die("Gagal mengambil data: " . mysqli_error($db));
@@ -44,23 +47,54 @@ $no = 1;
 $baris = 2;
 
 while ($siswa = mysqli_fetch_assoc($query)) {
+
     $sheet->setCellValue('A' . $baris, $no++);
-    $sheet->setCellValue('B' . $baris, $siswa['nama']);
-    $sheet->setCellValue('C' . $baris, $siswa['jurusan']);
-    $sheet->setCellValue('D' . $baris, $siswa['jk']);
-    $sheet->setCellValue('E' . $baris, $siswa['telpon']);
-    $sheet->setCellValue('F' . $baris, $siswa['alamat']);
-    $sheet->setCellValue('G' . $baris, $siswa['email']);
+
+    $sheet->setCellValue(
+        'B' . $baris,
+        $siswa['nama']
+    );
+
+    $sheet->setCellValue(
+        'C' . $baris,
+        $siswa['jurusan']
+    );
+
+    $sheet->setCellValue(
+        'D' . $baris,
+        $siswa['jk']
+    );
+
+    $sheet->setCellValue(
+        'E' . $baris,
+        $siswa['telpon']
+    );
+
+    // Menghilangkan tag HTML pada alamat
+    $alamat = strip_tags($siswa['alamat']);
+
+    $sheet->setCellValue(
+        'F' . $baris,
+        trim($alamat)
+    );
+
+    $sheet->setCellValue(
+        'G' . $baris,
+        $siswa['email']
+    );
 
     $baris++;
 }
 
 // Menebalkan judul kolom
-$sheet->getStyle('A1:G1')->getFont()->setBold(true);
+$sheet->getStyle('A1:G1')
+      ->getFont()
+      ->setBold(true);
 
 // Mengatur lebar kolom otomatis
 foreach (range('A', 'G') as $kolom) {
-    $sheet->getColumnDimension($kolom)->setAutoSize(true);
+    $sheet->getColumnDimension($kolom)
+          ->setAutoSize(true);
 }
 
 // Mengunduh file Excel
@@ -69,8 +103,14 @@ $writer = new Xlsx($spreadsheet);
 $nama_file = 'Laporan_Data_Siswa.xlsx';
 
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename="' . $nama_file . '"');
+
+header(
+    'Content-Disposition: attachment;filename="' .
+    $nama_file . '"'
+);
+
 header('Cache-Control: max-age=0');
 
 $writer->save('php://output');
+
 exit;
