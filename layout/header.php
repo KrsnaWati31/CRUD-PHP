@@ -178,7 +178,7 @@ $nama_user = $_SESSION['nama'] ?? 'Pengguna';
             </span>
 
             <span class="brand-text font-weight-light">
-                CRUD PHP
+                DataKu
             </span>
 
         </a>

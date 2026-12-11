@@ -10,7 +10,7 @@ $nama_user = $_SESSION['nama'] ?? 'Pengguna';
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CRUD PHP | Dashboard</title>
+  <title>DataKu | Dashboard</title>
 
   <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -127,7 +127,7 @@ $nama_user = $_SESSION['nama'] ?? 'Pengguna';
     </span>
 
     <span class="brand-text font-weight-light">
-      CRUD PHP
+      DataKu
     </span>
 
   </a>
